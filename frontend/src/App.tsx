@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { Bell, ChevronLeft, Crown, Gamepad2, ListChecks, Menu, Monitor, Search, Settings, Smartphone, Sparkles, Star, Trophy, UserRound, Users, X } from 'lucide-react'
-import './style.css'
 import './game.css'
 
 type Game = { title: string; subtitle: string; icon: string; color: string; players: string; group: string; tag?: string }
