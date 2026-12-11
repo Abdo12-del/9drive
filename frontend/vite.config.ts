@@ -4,6 +4,7 @@ import { VitePWA } from 'vite-plugin-pwa'
 import path from 'node:path'
 
 export default defineConfig({
+  server: { host: '0.0.0.0', allowedHosts: true },
   plugins: [
     react(),
     VitePWA({

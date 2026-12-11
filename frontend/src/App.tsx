@@ -1,54 +1,88 @@
-import { Navigate, Route, Routes } from 'react-router-dom'
-import { ProtectedRoute } from '@/components/auth/ProtectedRoute'
-import { DriveLayout } from '@/layouts/DriveLayout'
-import { AllFilesPage } from '@/pages/AllFilesPage'
-import { ArchivedPage } from '@/pages/ArchivedPage'
-import { LoginPage } from '@/pages/LoginPage'
-import { GoogleAuthPage } from '@/pages/GoogleAuthPage'
-import { GoogleConnectedPage } from '@/pages/GoogleConnectedPage'
-import { QuotaTrackerPage } from '@/pages/QuotaTrackerPage'
-import { RecentPage } from '@/pages/RecentPage'
-import { RegisterPage } from '@/pages/RegisterPage'
-import { SettingsPage } from '@/pages/SettingsPage'
-import { SharedPage } from '@/pages/SharedPage'
-import { StarredPage } from '@/pages/StarredPage'
-import { PublicFilePage } from '@/pages/PublicFilePage'
-import { ApiManagementPage } from '@/pages/ApiManagementPage'
-import { TrashPage } from '@/pages/TrashPage'
-import { ActivityLogPage } from '@/pages/ActivityLogPage'
-import { UploadProvider } from '@/context/UploadContext'
+import { useState } from 'react'
+import { Bell, ChevronLeft, CircleHelp, Crown, Flame, Gamepad2, Gift, Search, Settings, Sparkles, Star, Trophy, Users, X, Zap } from 'lucide-react'
+import './style.css'
+import './game.css'
 
-
-function App() {
-  return (
-    <UploadProvider>
-      <Routes>
-      <Route path="login" element={<LoginPage />} />
-      <Route path="register" element={<RegisterPage />} />
-      <Route path="google-auth" element={<GoogleAuthPage />} />
-      <Route path="google-connected" element={<GoogleConnectedPage />} />
-      <Route path="public/files/:token" element={<PublicFilePage />} />
-      <Route path="public/files/:token/embed" element={<PublicFilePage embed />} />
-      <Route element={<ProtectedRoute />}>
-        <Route element={<DriveLayout />}>
-          <Route index element={<Navigate to="/all-files" replace />} />
-          <Route path="all-files" element={<AllFilesPage />} />
-          <Route path="quota" element={<QuotaTrackerPage />} />
-          <Route path="shared" element={<SharedPage />} />
-          <Route path="recent" element={<RecentPage />} />
-          <Route path="starred" element={<StarredPage />} />
-          <Route path="archived" element={<ArchivedPage />} />
-          <Route path="trash" element={<TrashPage />} />
-          <Route path="activity" element={<ActivityLogPage />} />
-          <Route path="settings" element={<SettingsPage />} />
-          <Route path="api" element={<ApiManagementPage />} />
-        </Route>
-      </Route>
-      <Route path="*" element={<Navigate to="/all-files" replace />} />
-      </Routes>
-    </UploadProvider>
-  )
+type Game = { title: string; subtitle: string; icon: string; color: string; players: string; tag?: string }
+const talkDecks: Record<string, string[]> = {
+  'خفيفة': ['وش أكلة تقدر تاكلها أسبوع كامل وما تملّ؟', 'لو عندك يوم كامل فاضي بكرة، كيف بتقضيه؟', 'وش عادة صغيرة تحسّن يومك على طول؟', 'لو فتحتوا مشروع سوا، وش تتوقعون يكون؟'],
+  'ذكريات': ['وش موقف من طفولتك للحين يضحكك كل ما تذكرته؟', 'مين شخص علّمك شيئاً ما نسيته إلى اليوم؟', 'وش مكان تتمنى تزوره مرة ثانية؟ وليه؟', 'وش مجاملة سمعتها وما زالت عالقة ببالك؟'],
+  'خيال': ['لو حياتك مسلسل، وش بيكون اسمه؟', 'لو تقدر تتقن مهارة جديدة في ليلة، وش تختار؟', 'لو سافرتوا كلّكم بكرة، وين بتكون وجهتكم؟', 'لو عندك ساعة إضافية كل يوم، وش تسوي فيها؟'],
 }
-
-
+const games: Game[] = [
+  { title: 'كَلِمَة السر', subtitle: 'خمّن الكلمة قبل انتهاء الوقت', icon: '🔐', color: 'violet', players: '3–8 لاعبين', tag: 'الأكثر لعباً' },
+  { title: 'من يعرف أكثر؟', subtitle: 'تحدّي معلومات بين فريقين', icon: '🧠', color: 'blue', players: '2–10 لاعبين' },
+  { title: 'كلك؟', subtitle: 'اخدعهم بإجابة… واكشف الحقيقة!', icon: '🎭', color: 'pink', players: '3–8 لاعبين', tag: 'جديد' },
+  { title: 'برا السالفة', subtitle: 'اكتشف اللاعب الذي لا يعرف الكلمة', icon: '🕵️', color: 'green', players: '4–10 لاعبين' },
+  { title: 'تحدي الـ100', subtitle: 'خمن ترتيب الإجابة في القائمة', icon: '💯', color: 'orange', players: '2–8 لاعبين' },
+  { title: 'ولا كلمة', subtitle: 'مثّلها… وخلي فريقك يعرفها', icon: '🎬', color: 'cyan', players: '4–12 لاعبين' },
+  { title: 'سالفة؟', subtitle: 'سؤال واحد… وسوالف ما تخلص', icon: '💬', color: 'violet', players: '2–10 لاعبين', tag: 'جلسة هادئة' },
+  { title: 'لمّحها', subtitle: 'فريقك يخمّن الكلمة من تلميحاتك', icon: '🔎', color: 'cyan', players: '3–7 لاعبين', tag: 'تعاونية' },
+  { title: 'بين بين', subtitle: 'هل يقرأ أصحابك فكرتك؟', icon: '🌡️', color: 'orange', players: '2–10 لاعبين', tag: 'تحدي جماعي' },
+]
+const categories = ['الكل', 'معلومات عامة', 'العالم العربي', 'رياضة', 'أفلام ومسلسلات', 'تاريخ']
+const clueWords = ['مظلّة', 'شاورما', 'منطاد', 'متحف', 'بوصلة', 'بطريق', 'مجرة', 'منبّه']
+const normaliseArabic = (text: string) => text.trim().toLowerCase().replace(/[\u064B-\u065F\u0670]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/\s/g, '')
+const spectrums = [{ left: 'صامت', right: 'ثرثار', clue: 'شخصية في اجتماع' }, { left: 'بارد', right: 'حار', clue: 'مشروب في يوم صيفي' }, { left: 'سهل', right: 'مستحيل', clue: 'مهمّة في لعبة فيديو' }, { left: 'قديم', right: 'مستقبلي', clue: 'تصميم سيارة' }]
+function App() {
+  const [tab, setTab] = useState('الرئيسية')
+  const [category, setCategory] = useState('الكل')
+  const [search, setSearch] = useState('')
+  const [modal, setModal] = useState(false)
+  const [conversationOpen, setConversationOpen] = useState(false)
+  const [talkCategory, setTalkCategory] = useState('خفيفة')
+  const [promptIndex, setPromptIndex] = useState(0)
+  const [partyMode, setPartyMode] = useState<'hint' | 'spectrum' | ''>('')
+  const [secretWordIndex, setSecretWordIndex] = useState(0)
+  const [clueInput, setClueInput] = useState('')
+  const [clues, setClues] = useState<string[]>([])
+  const [clueGuess, setClueGuess] = useState('')
+  const [clueResult, setClueResult] = useState('')
+  const [spectrumPhase, setSpectrumPhase] = useState<'host' | 'guess' | 'result'>('host')
+  const [spectrumIndex, setSpectrumIndex] = useState(0)
+  const [spectrumTarget, setSpectrumTarget] = useState(50)
+  const [spectrumValue, setSpectrumValue] = useState(50)
+  const [spectrumResult, setSpectrumResult] = useState('')
+  const [toast, setToast] = useState('')
+  const filtered = games.filter(g => g.title.includes(search) || g.subtitle.includes(search))
+  const notify = (text: string) => { setToast(text); window.setTimeout(() => setToast(''), 2300) }
+  const startGame = (title: string) => {
+    if (title === 'سالفة؟') { setConversationOpen(true); return }
+    if (title === 'لمّحها') { setPartyMode('hint'); setClues([]); setClueInput(''); setClueGuess(''); setClueResult(''); return }
+    if (title === 'بين بين') { setPartyMode('spectrum'); setSpectrumPhase('host'); setSpectrumValue(50); setSpectrumTarget(18 + Math.floor(Math.random() * 64)); setSpectrumResult(''); return }
+    setModal(true)
+  }
+  return <div className="arcade" dir="rtl">
+    <aside className="side-nav">
+      <div className="brand"><span className="brand-mark"><img src="/art/game-token.jpg" alt="رمز لَعِب"/></span><span>لَعِب<span className="brand-dot">.</span></span></div>
+      <button className="create-room" onClick={() => setModal(true)}><span>＋</span> أنشئ غرفة</button>
+      <div className="nav-label">القائمة</div>
+      {['الرئيسية', 'الألعاب', 'بطولاتي', 'الترتيب'].map((item, i) => <button key={item} className={`nav-item ${tab === item ? 'selected' : ''}`} onClick={() => setTab(item)}>{[<Gamepad2/>, <Sparkles/>, <Trophy/>, <Crown/>][i]}{item}{item === 'بطولاتي' && <span className="nav-count">2</span>}</button>)}
+      <div className="nav-label nav-label-lower">مساحتك</div>
+      <button className="nav-item" onClick={() => notify('قائمة الأصدقاء قادمة قريباً')}><Users/> الأصدقاء</button>
+      <button className="nav-item" onClick={() => notify('الإعدادات قادمة قريباً')}><Settings/> الإعدادات</button>
+      <div className="sidebar-bottom"><div className="side-promo"><div className="promo-spark">✦</div><b>جمّع أصحابك!</b><p>اللعب أحلى لما تكونون سوا.</p><button onClick={() => setModal(true)}>ادعُ أصدقاءك <ChevronLeft size={15}/></button></div><div className="profile"><div className="avatar">س</div><div><b>سامي اللاعب</b><small>المستوى 12 <span>✦</span></small></div><button aria-label="المزيد">···</button></div></div>
+    </aside>
+    <main className="main-area">
+      <header className="topbar"><div className="mobile-brand"><span className="brand-mark"><img src="/art/game-token.jpg" alt=""/></span> لَعِب.</div><div className="breadcrumb">الصفحة الرئيسية <ChevronLeft size={15}/> <b>{tab}</b></div><div className="top-actions"><button className="icon-btn" onClick={() => notify('ما عندك إشعارات جديدة')} aria-label="الإشعارات"><Bell size={19}/><i/></button><button className="help-btn" onClick={() => notify('اختر لعبة، ادعُ أصحابك، وابدأ المتعة!')}><CircleHelp size={17}/> كيف ألعب؟</button><div className="avatar small-avatar">س</div></div></header>
+      <div className="content-wrap">
+        <section className="hero"><div className="hero-copy"><div className="eyebrow"><span className="live-dot"/> أهلاً بك في لَعِب</div><h1>يا هلا بك!<br/><span>وين نبدأ؟</span></h1><p>جمّع أصحابك، اختاروا لعبة، وخلو الضحكة تبدأ. كل جمعة لها تحدّي!</p><div className="hero-buttons"><button className="primary-btn" onClick={() => setModal(true)}><Zap size={18} fill="currentColor"/> ابدأ جولة جديدة <ChevronLeft size={18}/></button><button className="ghost-btn" onClick={() => document.getElementById('games')?.scrollIntoView({behavior:'smooth'})}>تعرّف على الألعاب <ChevronLeft size={17}/></button></div><div className="hero-stats"><span><b>9</b> ألعاب ممتعة</span><i/><span><b>2–12</b> لاعب</span><i/><span><b>100%</b> ضحك</span></div></div><div className="hero-art"><div className="art-orbit orbit-one"/><div className="art-orbit orbit-two"/><div className="hero-card card-back">🎲</div><div className="hero-card card-mid">⚡</div><div className="hero-card card-front"><span>🎭</span><small>مين يقدر يخدعك؟</small></div><img className="hero-mascot" src="/art/mascot.jpg" alt="ثعلب لَعِب"/><div className="float-chip chip-top"><Flame size={15} fill="currentColor"/> ترند اليوم</div><div className="float-chip chip-bottom"><span>👑</span> ملك التحدي</div><div className="sparkle s1">✦</div><div className="sparkle s2">✧</div></div><div className="hero-glow"/></section>
+        <section className="quick-row"><div className="quick-card"><div className="quick-icon purple"><Users size={20}/></div><div><b>غرفة خاصة</b><small>العب مع جماعتك</small></div><button onClick={() => setModal(true)}><ChevronLeft/></button></div><div className="quick-card"><div className="quick-icon yellow"><Trophy size={20}/></div><div><b>تحدي الأصدقاء</b><small>مين الأول بينكم؟</small></div><button onClick={() => notify('قريباً: تحدي الأصدقاء')}><ChevronLeft/></button></div><div className="quick-card"><div className="quick-icon mint"><Gift size={20}/></div><div><b>مكافأة يومية</b><small>خذ نقاطك المجانية</small></div><button onClick={() => notify('حصلت على 20 نقطة! ✨')}><ChevronLeft/></button></div></section>
+        <section className="games-section" id="games"><div className="section-heading"><div><div className="section-kicker">اختار جوّك</div><h2>الألعاب <span>المفضّلة</span></h2></div><button className="view-all" onClick={() => setCategory('الكل')}>كل الألعاب <ChevronLeft size={17}/></button></div>
+          <div className="game-tools"><div className="filters">{categories.map(c=><button key={c} onClick={()=>setCategory(c)} className={category===c?'filter-active':''}>{c}</button>)}</div><label className="search-box"><Search size={17}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="ابحث عن لعبة..."/></label></div>
+          <div className="game-grid">{filtered.map((game, i)=><article className={`game-card ${game.color}`} key={game.title} style={{animationDelay:`${i*70}ms`}}><div className="game-card-top"><span className="game-emoji">{game.title === 'كَلِمَة السر' ? <img src="/art/password-icon.jpg" alt="رمز لعبة كلمة السر"/> : game.title === 'سالفة؟' ? <img src="/art/salfa-icon.jpg" alt="أيقونة لعبة سالفة"/> : game.title === 'لمّحها' ? <img src="/art/lam7ha-icon.jpg" alt="أيقونة لمّحها"/> : game.title === 'بين بين' ? <img src="/art/bain-bain-icon.jpg" alt="أيقونة بين بين"/> : game.title === 'تحدي الـ100' ? <img src="/art/challenge100-icon.jpg" alt="رمز تحدي المئة"/> : game.title === 'كلك؟' ? <img src="/art/bluff-character.jpg" alt="شخصية المخادع"/> : game.title === 'من يعرف أكثر؟' ? <img src="/art/quiz-character.jpg" alt="شخصية سؤال وجواب"/> : game.title === 'برا السالفة' ? <img src="/art/spy-character.jpg" alt="شخصية المحقق"/> : game.title === 'ولا كلمة' ? <img src="/art/charades-character.jpg" alt="شخصية التمثيل"/> : game.icon}</span>{game.tag && <span className="game-tag">{game.tag}</span>}<button className="fav-btn" onClick={e=>{e.currentTarget.classList.toggle('is-fav');notify('تم تحديث المفضلة')}} aria-label="أضف للمفضلة"><Star size={17}/></button></div><div className="game-info"><h3>{game.title}</h3><p>{game.subtitle}</p><div className="game-footer"><span><Users size={14}/>{game.players}</span><button onClick={()=>startGame(game.title)}>العب الآن <ChevronLeft size={15}/></button></div></div></article>)}</div>
+          {filtered.length===0 && <div className="empty-state">ما لقينا لعبة بهذا الاسم، جرّب كلمة ثانية 🔎</div>}
+        </section>
+        <section className="bottom-banner"><div className="banner-icon">🏆</div><div><b>اللعب مع الربع له طعم ثاني!</b><p>سوّوا غرفة وخلّوا التحدّي يبدأ.</p></div><button onClick={()=>setModal(true)}>أنشئ غرفة الآن <ChevronLeft size={16}/></button><div className="banner-decoration">✦</div></section>
+        <footer>صُنع للّمة والضحكة <span>♥</span> <span className="footer-copy">© 2026 لَعِب</span></footer>
+      </div>
+    </main>
+    {modal && <div className="modal-backdrop" onClick={()=>setModal(false)}><div className="room-modal" onClick={e=>e.stopPropagation()}><button className="close-modal" onClick={()=>setModal(false)}><X/></button><div className="modal-emoji">🎮</div><div className="section-kicker">يلا نلعب!</div><h2>كيف تحب تبدأ؟</h2><p>ابدأ غرفة جديدة أو انضم لأصحابك برمز الغرفة.</p><button className="modal-create" onClick={()=>{setModal(false);notify('تم إنشاء غرفتك! شارك الرمز مع أصحابك 🎉')}}><span>＋</span><div><b>أنشئ غرفة جديدة</b><small>اختر لعبة وادعُ أصحابك</small></div><ChevronLeft/></button><div className="join-label">أو انضم لغرفة موجودة</div><div className="join-input"><input placeholder="أدخل رمز الغرفة" maxLength={6}/><button onClick={()=>{setModal(false);notify('تحقق من رمز الغرفة وحاول مجدداً')}}>انضم</button></div></div></div>}
+    {conversationOpen && <div className="modal-backdrop" onClick={() => setConversationOpen(false)}><section className="conversation-modal" role="dialog" aria-modal="true" aria-labelledby="talk-title" onClick={e => e.stopPropagation()}><button className="close-modal" aria-label="إغلاق" onClick={() => setConversationOpen(false)}><X/></button><div className="talk-head"><img src="/art/salfa-icon.jpg" alt=""/><div><span className="section-kicker">لعبة حوارية · 2–10 لاعبين</span><h2 id="talk-title">سالفة؟</h2></div></div><p className="talk-intro">اختاروا مزاج الجلسة، اسحبوا سؤالاً، وخلو كل واحد يأخذ راحته بالإجابة. ما فيه نقاط—بس سوالف حلوة.</p><div className="talk-tabs">{Object.keys(talkDecks).map(deck => <button key={deck} className={talkCategory === deck ? 'talk-tab active' : 'talk-tab'} onClick={() => { setTalkCategory(deck); setPromptIndex(0) }}>{deck}</button>)}</div><div className="prompt-card"><span className="prompt-number">بطاقة {promptIndex + 1} / {talkDecks[talkCategory].length}</span><span className="prompt-spark">✦</span><p>{talkDecks[talkCategory][promptIndex]}</p><small>خذوا وقتكم… واللي ما وده يجاوب يقدر يتخطّى 💜</small></div><div className="talk-actions"><button className="talk-next" onClick={() => setPromptIndex(i => (i + 1) % talkDecks[talkCategory].length)}><Sparkles size={17}/> سؤال ثاني <ChevronLeft size={17}/></button><button className="talk-pass" onClick={() => { setPromptIndex(i => (i + 1) % talkDecks[talkCategory].length); notify('ولا يهمك—نغيّر السؤال!') }}>تخطّ السؤال</button></div><div className="talk-note">فكرة اللعبة: اختاروا شخصاً يبدأ، وبعدها الدور يمشي حول الجلسة ↻</div></section></div>}
+    {partyMode === 'hint' && <div className="modal-backdrop" onClick={() => setPartyMode('')}><section className="conversation-modal party-modal" role="dialog" aria-modal="true" aria-labelledby="lam7ha-title" onClick={e => e.stopPropagation()}><button className="close-modal" aria-label="إغلاق" onClick={() => setPartyMode('')}><X/></button><div className="talk-head"><img src="/art/lam7ha-icon.jpg" alt=""/><div><span className="section-kicker">لعبة تعاونية · 3–7 لاعبين</span><h2 id="lam7ha-title">لمّحها</h2></div></div><p className="talk-intro">واحد يختار الكلمة، والبقية يعطونه تلميحات من كلمة واحدة. إذا تكرر تلميح اشطبوه، ثم شوفوا هل تقدرون تصيدونها!</p><div className="secret-word-card"><span>الكلمة السرية · مرّروها للمُلمّحين فقط</span><b>{clueWords[secretWordIndex]}</b><small>خلو المُخمّن يبعد نظره 👀</small></div><div className="clue-entry"><input value={clueInput} onChange={e=>setClueInput(e.target.value)} maxLength={20} placeholder="اكتب تلميحاً من كلمة واحدة"/><button onClick={()=>{if(clueInput.trim()){setClues(items=>[...items,clueInput.trim()]);setClueInput('')}}}>أضف التلميح</button></div>{clues.length>0 && <div className="clue-pills">{clues.map((clue,i)=><span className={clues.filter(item=>normaliseArabic(item)===normaliseArabic(clue)).length>1?'duplicate-clue':''} key={`${clue}-${i}`}>{clue}</span>)}</div>}<div className="guess-row"><input value={clueGuess} onChange={e=>setClueGuess(e.target.value)} placeholder="المخمّن: ما الكلمة؟"/><button onClick={()=>{setClueResult(normaliseArabic(clueGuess)===normaliseArabic(clueWords[secretWordIndex])?'صح! فريقكم لقّطها 🎉':`قريبة! الكلمة كانت: ${clueWords[secretWordIndex]}`)}}>اكشف الإجابة</button></div>{clueResult && <div className="game-result">{clueResult}</div>}<button className="talk-next next-word" onClick={()=>{setSecretWordIndex(i=>(i+1)%clueWords.length);setClues([]);setClueInput('');setClueGuess('');setClueResult('')}}><Sparkles size={17}/> كلمة جديدة</button></section></div>}
+    {partyMode === 'spectrum' && <div className="modal-backdrop" onClick={() => setPartyMode('')}><section className="conversation-modal party-modal" role="dialog" aria-modal="true" aria-labelledby="spectrum-title" onClick={e => e.stopPropagation()}><button className="close-modal" aria-label="إغلاق" onClick={() => setPartyMode('')}><X/></button><div className="talk-head"><img src="/art/bain-bain-icon.jpg" alt=""/><div><span className="section-kicker">تحدّي قراءة الأفكار · 2–10 لاعبين</span><h2 id="spectrum-title">بين بين</h2></div></div><p className="talk-intro">المُلمّح يشوف مكان الهدف ويعطي تلميحاً، والبقية يتناقشون وين يقع على المقياس.</p><div className="spectrum-labels"><b>{spectrums[spectrumIndex].left}</b><span>↔</span><b>{spectrums[spectrumIndex].right}</b></div>{spectrumPhase==='host' && <div className="spectrum-host"><p>يا مُلمّح، شوف مكان الهدف سرّاً ثم أعطِ الفريق تلميحاً عن:</p><strong>{spectrums[spectrumIndex].clue}</strong>{spectrumTarget !== 50 && <div className="target-meter"><span>موقع الهدف السري</span><div><i style={{left:`${spectrumTarget}%`}}/></div></div>}<button className="talk-next" onClick={()=>setSpectrumPhase('guess')}>{spectrumTarget===50?'اكشف الهدف وابدأ الجولة':'مرّر الجهاز للفريق'} <ChevronLeft size={16}/></button></div>}{spectrumPhase==='guess' && <div className="spectrum-guess"><p>ناقشوا التلميح، ثم حرّكوا المؤشر لمكانه على المقياس.</p><div className="spectrum-track"><span className="spectrum-dot" style={{left:`${spectrumValue}%`}}/></div><input aria-label="تخمين موقع التلميح" type="range" min="0" max="100" value={spectrumValue} onChange={e=>setSpectrumValue(Number(e.target.value))}/><div className="spectrum-value">تخمينكم: {spectrumValue}%</div><button className="talk-next" onClick={()=>{setSpectrumResult(String(Math.max(0,5-Math.round(Math.abs(spectrumValue-spectrumTarget)/15))));setSpectrumPhase('result')}}>ثبّتوا التخمين <ChevronLeft size={16}/></button></div>}{spectrumPhase==='result' && <div className="spectrum-result"><div className="result-bullseye">✦</div><b>الهدف كان عند {spectrumTarget}%</b><p>تخمينكم {spectrumValue}% — حصلتم على</p><strong>{spectrumResult} نقاط</strong><button className="talk-next" onClick={()=>{setSpectrumIndex(i=>(i+1)%spectrums.length);setSpectrumTarget(18+Math.floor(Math.random()*64));setSpectrumValue(50);setSpectrumPhase('host')}}>جولة جديدة <Sparkles size={16}/></button></div>}<div className="talk-note">التلميح كلمة أو جملة قصيرة—والنقاش مفتوح للجميع 💬</div></section></div>}
+    {toast && <div className="toast"><Sparkles size={17}/>{toast}</div>}
+    <nav className="mobile-nav">{[['الرئيسية',<Gamepad2/>],['الألعاب',<Sparkles/>],['الأصدقاء',<Users/>],['حسابي',<Settings/>]].map(([name,icon])=><button key={String(name)} className={tab===name?'mobile-active':''} onClick={()=>setTab(String(name))}>{icon}{name}</button>)}</nav>
+  </div>
+}
 export default App
