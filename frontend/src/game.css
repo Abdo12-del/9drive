@@ -393,3 +393,32 @@
 .mode-overlay .mode-card:active{border-color:#d8e85b;box-shadow:0 0 0 3px #d8e85b8c,2px 4px #10091a,inset 0 0 0 2px #fff0ca}
 /* Character cutouts sit directly on each paper choice card; no separate art panel/container. */
 .mode-overlay img.mode-art{position:relative;inset:auto;z-index:1;display:block;width:100%;height:auto;min-height:0;flex:1 1 auto;object-fit:contain;object-position:center bottom;margin:0;padding:0;overflow:visible;background:transparent;border:0;border-radius:0;box-shadow:none;filter:drop-shadow(1px 2px 0 #36214230)}
+/* Final mode-card refinement: tighter artwork-to-copy rhythm and comic-paper styling. */
+.mode-overlay .mode-card{padding:5px 9px 9px;gap:2px;border-radius:19px 12px 21px 15px / 13px 19px 14px 20px;background:#f3dfad;box-shadow:2px 3px 0 #10091a,inset 0 0 0 2px #fff0ca}
+.mode-overlay img.mode-art{width:100%;height:0;min-height:0;max-width:100%;flex:1 1 0%;object-fit:contain;object-position:center bottom}
+.mode-overlay .mode-card b{min-height:0;margin:0;padding:5px 2px 1px;border:0;border-radius:0;background:transparent!important;color:#30204a;font-family:'Aref Ruqaa Ink',serif;font-size:clamp(17px,4.6vw,23px);line-height:1.3;box-shadow:none;text-shadow:0 1px #fff0c8}
+.mode-overlay .mode-card b:after{content:'';display:block;width:72%;height:2px;margin:3px auto 0;background:#43265e;border-radius:50%;transform:rotate(-1deg);opacity:.7}
+.mode-overlay .mode-card small{min-height:0;margin:0;padding:1px 3px 4px;color:#32213a;font-size:clamp(11px,3vw,14px);font-weight:700;line-height:1.45}
+.mode-overlay .mode-card.is-selected{border-color:#d8e85b;box-shadow:0 0 0 2px #d8e85b,3px 5px 0 #10091a,inset 0 0 0 2px #fff0ca;transform:translateY(-2px) rotate(-.35deg)}
+.mode-overlay .mode-card.is-selected:before{background:radial-gradient(ellipse at 50% 34%,#fff6d888,transparent 72%),linear-gradient(180deg,#f7e7ba 0%,#f2dca8 100%)}
+@media(max-height:700px){
+ .mode-overlay .mode-card{padding:4px 7px 7px}
+ .mode-overlay .mode-card b{font-size:clamp(15px,4.2vw,19px);padding-top:3px}
+ .mode-overlay .mode-card small{font-size:clamp(10px,2.8vw,13px);line-height:1.4}
+}
+@media(max-width:380px){
+ .mode-overlay .mode-card b{font-size:15px}
+ .mode-overlay .mode-card small{font-size:10px}
+}
+/* Let the sheet hug its content; cards stay compact instead of stretching around empty image space. */
+.mode-overlay .mode-picker{height:auto;min-height:0;max-height:86dvh}
+.mode-overlay .mode-cards{flex:0 0 auto;height:min(calc(44dvh + 60px),365px)}
+.mode-overlay img.mode-art{height:0;flex:1 1 0%;object-position:center top}
+@media(max-height:700px){
+ .mode-overlay .mode-picker{height:auto;min-height:0;max-height:86dvh}
+ .mode-overlay .mode-cards{height:min(calc(38dvh + 80px),350px)}
+}
+@media(max-height:500px){
+ .mode-overlay .mode-picker{padding-top:48px;padding-bottom:calc(9px + env(safe-area-inset-bottom))}
+ .mode-overlay .mode-cards{height:min(calc(34dvh + 30px),210px)}
+}
