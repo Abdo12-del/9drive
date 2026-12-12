@@ -347,3 +347,49 @@
  .home-active .home-actions .new-game-btn,.home-active .home-actions .join-room-btn{min-height:55px;max-height:55px}
 }
 @media(max-width:700px){.home-active .hero-picture{display:contents}.home-active .greeting-card .hero-scene{width:100%;height:100%;object-fit:contain;object-position:center bottom}}
+
+/* Game mode selection: full-width, bottom-docked illustrated sheet. */
+.game-overlay.mode-overlay{position:fixed;inset:0;z-index:30;display:block;padding:0;background:rgba(13,8,21,.74);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);animation:mode-backdrop-in .24s ease-out both}
+.mode-overlay .mode-picker{position:absolute;right:0;bottom:0;left:0;width:100%;height:min(82dvh,760px);max-height:calc(100dvh - 28px);min-height:min(500px,82dvh);display:flex;flex-direction:column;overflow:hidden;padding:58px 14px calc(14px + env(safe-area-inset-bottom));border:0;border-top:3px solid #130a1b;border-radius:24px 24px 0 0;background:#30204a url('/art/laib-ink-wallpaper.webp') center/520px auto repeat;box-shadow:0 -7px 28px #09051099,inset 0 2px 0 #d9b7e277;animation:mode-sheet-up .34s cubic-bezier(.2,.78,.22,1) both}
+.mode-overlay .mode-picker:before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.18;background:radial-gradient(circle at 12% 22%,#f07883 0 2px,transparent 3px),radial-gradient(circle at 87% 36%,#d8e85b 0 2px,transparent 3px),radial-gradient(circle at 48% 92%,#b99ad8 0 3px,transparent 4px);background-size:109px 127px,137px 121px,157px 141px}
+.mode-overlay .close-modal{position:absolute;top:13px;left:14px;width:43px;height:43px;border:2px solid #10091a;border-radius:50%;background:#43265e;color:#f6e5b8;box-shadow:2px 3px #10091a;z-index:4}
+.mode-overlay .close-modal svg{width:23px;height:23px;stroke-width:2.5}
+.mode-overlay .mode-picker h2{position:relative;z-index:1;flex:0 0 auto;margin:0 0 13px;padding:0 50px;text-align:center;color:#ffd34d;font-family:'Aref Ruqaa Ink',serif;font-size:clamp(25px,6vw,34px);line-height:1.3;text-shadow:2px 3px #13091b,-1px -1px #13091b}
+.mode-overlay .mode-cards{position:relative;z-index:1;flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;direction:rtl}
+.mode-overlay .mode-card{position:relative;min-width:0;min-height:0;height:100%;overflow:hidden;padding:8px 9px 11px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:5px;border:2px solid #181020;border-radius:19px 13px 21px 12px;background:#f3dfad;color:#21152b;text-align:center;box-shadow:2px 4px 0 #10091a,inset 0 0 0 2px #fff0ca;transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+.mode-overlay .mode-card:before{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 35%,#fff1cd66,transparent 70%),linear-gradient(180deg,#f6e5b8 0%,#f2d8a5 100%)}
+.mode-overlay .mode-card:after{content:'';position:absolute;inset:0;z-index:0;pointer-events:none;background:url('/art/laib-ink-wallpaper.webp') center/250px auto;mix-blend-mode:multiply;opacity:.11}
+.mode-overlay .mode-card:active{transform:translateY(2px) scale(.985);filter:saturate(1.08);box-shadow:0 1px #10091a,inset 0 0 0 2px #fff0ca}
+.mode-overlay .mode-card:focus-visible{outline:4px dashed #d8e85b;outline-offset:-7px}
+.mode-overlay .mode-art{position:relative;inset:auto;z-index:1;width:100%;flex:1 1 auto;min-height:0;margin:0;display:grid;place-items:center;overflow:hidden;background:transparent}
+.mode-overlay .mode-art:after{display:none}
+.mode-overlay .mode-art img{display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(1px 2px 0 #36214230);}
+.mode-overlay .mode-card b,.mode-overlay .mode-card small{position:relative;z-index:2;display:block;flex:0 0 auto}
+.mode-overlay .mode-card b{min-height:42px;padding:5px 3px 3px;border:2px solid #1b1022;border-radius:15px 10px 17px 11px;background:#d7a2d5;color:#21152b;font-family:'Aref Ruqaa Ink',serif;font-size:clamp(16px,4.4vw,23px);line-height:1.35;box-shadow:1px 2px #211227}
+.mode-overlay .mode-phone b{background:#d7a2d5}
+.mode-overlay .mode-diwaniya b{background:#d8a3d6}
+.mode-overlay .mode-card small{min-height:46px;padding:4px 3px 0;color:#2b1b30;font-size:clamp(11px,3.1vw,15px);font-weight:700;line-height:1.5}
+.mode-overlay.is-closing{animation:mode-backdrop-out .28s ease-in both;pointer-events:none}
+.mode-overlay.is-closing .mode-picker{animation:mode-sheet-down .28s cubic-bezier(.4,0,.8,.25) both}
+@keyframes mode-backdrop-in{from{background:rgba(13,8,21,0);backdrop-filter:blur(0)}to{background:rgba(13,8,21,.74);backdrop-filter:blur(3px)}}
+@keyframes mode-backdrop-out{to{background:rgba(13,8,21,0);backdrop-filter:blur(0)}}
+@keyframes mode-sheet-up{from{transform:translateY(105%)}to{transform:translateY(0)}}
+@keyframes mode-sheet-down{to{transform:translateY(105%)}}
+@media(max-height:700px){
+ .mode-overlay .mode-picker{height:84dvh;min-height:0;padding-top:52px}
+ .mode-overlay .mode-picker h2{margin-bottom:8px;font-size:clamp(23px,5.8vw,29px)}
+ .mode-overlay .mode-card{padding:6px 7px 8px;gap:3px}
+ .mode-overlay .mode-card b{min-height:36px;font-size:clamp(14px,4vw,19px)}
+ .mode-overlay .mode-card small{min-height:39px;font-size:clamp(10px,2.9vw,13px)}
+}
+@media(max-width:380px){
+ .mode-overlay .mode-picker{padding-inline:10px}
+ .mode-overlay .mode-cards{gap:8px}
+ .mode-overlay .mode-card{padding-inline:6px}
+ .mode-overlay .mode-card b{font-size:14px}
+ .mode-overlay .mode-card small{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){.game-overlay.mode-overlay,.mode-overlay .mode-picker,.mode-overlay.is-closing .mode-picker{animation-duration:.01ms}}
+.mode-overlay .mode-card:active{border-color:#d8e85b;box-shadow:0 0 0 3px #d8e85b8c,2px 4px #10091a,inset 0 0 0 2px #fff0ca}
+/* Character cutouts sit directly on each paper choice card; no separate art panel/container. */
+.mode-overlay img.mode-art{position:relative;inset:auto;z-index:1;display:block;width:100%;height:auto;min-height:0;flex:1 1 auto;object-fit:contain;object-position:center bottom;margin:0;padding:0;overflow:visible;background:transparent;border:0;border-radius:0;box-shadow:none;filter:drop-shadow(1px 2px 0 #36214230)}
