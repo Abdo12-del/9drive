@@ -127,3 +127,123 @@
  .friend-faces img{width:39px;height:39px}
  .featured-game{min-height:82px}
 }
+
+/* PWA install invitation — compact, optional, and drawn in Laib's ink-paper language. */
+.pwa-install-banner{position:fixed;z-index:9;left:20px;bottom:20px;width:min(370px,calc(100vw - 28px));min-height:76px;padding:9px 42px 9px 10px;display:flex;align-items:center;gap:10px;direction:rtl;border:2px solid #120b19;border-radius:13px 9px 15px 8px;background:#30204a url('/art/laib-ink-wallpaper.webp') center 42%/cover;box-shadow:3px 4px #100a18;color:#f6e5b8}
+.pwa-install-banner:before{content:'';position:absolute;inset:0;z-index:0;border-radius:inherit;background:#211a30c9;pointer-events:none}
+.pwa-install-banner>*{position:relative;z-index:1}
+.pwa-install-banner>img{width:48px;height:48px;flex:0 0 48px;object-fit:cover;border:1px solid #120b19;border-radius:10px}
+.pwa-install-copy{min-width:0;flex:1;display:flex;flex-direction:column;gap:2px}
+.pwa-install-copy b{font-family:'Rakkas',serif;font-size:14px;font-weight:400;color:var(--lemon)}
+.pwa-install-copy small{font-size:9px;line-height:1.5;color:#f6e5b8}
+.pwa-install-action{padding:7px 12px;border:0;background:url('/art/button-ink-ai.png') center/100% 100% no-repeat;color:#24142e;font-family:'Rakkas',serif;font-size:13px}
+.pwa-install-dismiss{position:absolute;z-index:2;left:7px;top:6px;width:25px;height:25px;border:1px solid #b99ad8;border-radius:50%;background:#211a30;color:#f6e5b8;font-size:18px;line-height:1}
+@media(max-width:700px){.pwa-install-banner{left:12px;bottom:calc(70px + env(safe-area-inset-bottom));width:calc(100vw - 24px);min-height:68px;padding:7px 38px 7px 8px;gap:8px}.pwa-install-banner>img{width:42px;height:42px;flex-basis:42px}.pwa-install-copy b{font-size:13px}.pwa-install-copy small{font-size:8px}.pwa-install-action{padding:6px 10px;font-size:12px}}
+
+/* Final comic-page polish: soften art cutouts, reduce tile repetition, and keep UI tactile. */
+.arcade{background-repeat:repeat-y;background-size:1120px auto;background-position:center top;background-attachment:fixed}
+.greeting-card .hero-scene{-webkit-mask-image:radial-gradient(ellipse 79% 86% at 50% 48%,#000 62%,#000b 79%,transparent 100%);mask-image:radial-gradient(ellipse 79% 86% at 50% 48%,#000 62%,#000b 79%,transparent 100%)}
+.game-illustration img,.featured-icon img,.picker-art img,.rules-art img,.mode-art img,.character-art img,.continue-game img{filter:saturate(.84) contrast(1.08) sepia(.07)}
+.game-card{border:0;border-radius:13px 6px 15px 8px;background:#211a30a8;clip-path:polygon(1.5% 1%,98.5% 0,100% 95%,97% 100%,2% 99%,0 5%);box-shadow:none}
+.game-card-top{background:#30204a}
+.game-illustration:before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:url('/art/laib-ink-wallpaper.webp') center/280px auto;mix-blend-mode:soft-light;opacity:.12}
+.game-illustration img{transform:scale(1.03)}
+.game-info h3{color:#fff0c7}
+.game-info p{color:#dfcfe8!important}
+@media(max-width:700px){
+ .arcade{background-size:760px auto;background-repeat:repeat-y;background-position:center top;background-attachment:fixed}
+ .greeting-card .hero-scene{-webkit-mask-image:radial-gradient(ellipse 79% 85% at 50% 47%,#000 61%,#000b 80%,transparent 100%);mask-image:radial-gradient(ellipse 79% 85% at 50% 47%,#000 61%,#000b 80%,transparent 100%)}
+ .home-actions .new-game-btn{min-height:44px;max-height:46px;font-size:18px;text-shadow:0 1px #fff0b8}
+ .home-actions .join-room-btn{min-height:44px;max-height:44px;font-size:14px}
+ .friend-strip{border-color:#b99ad84d}
+ .featured-game,.featured-game:last-child{border-radius:13px 6px 14px 8px;clip-path:polygon(2% 1%,98% 0,100% 94%,97% 100%,2% 98%,0 5%);background:#30204a9c}
+ .featured-game:nth-child(2n){transform:rotate(.35deg)}
+ .featured-game:nth-child(2n+1){transform:rotate(-.25deg)}
+ .mobile-nav{background:#211a30f7;box-shadow:0 -2px 0 #765b87}
+ .mobile-nav button{font-size:9px;color:#f0e3f4!important}
+ .mobile-nav button.nav-selected{color:var(--lemon)!important}
+ .mobile-nav button.nav-play{background-size:100% 29px!important}
+ .mobile-nav button.nav-play svg{color:#211a30!important}
+}
+
+/* Match the supplied long-form home reference without changing the screen flows. */
+.home-active .topbar-actions{display:flex;align-items:center;gap:8px}
+.header-bell{width:34px;height:34px;display:grid;place-items:center;border:0;background:transparent;color:#f6e5b8}
+.home-active .menu-square{width:36px;height:36px;border:0;background:transparent;color:#f6e5b8}
+@media(max-width:700px){
+ .home-active .app-wordmark{display:none}
+ .home-active .topbar{height:calc(44px + env(safe-area-inset-top));padding-inline:15px;padding-top:env(safe-area-inset-top);background:transparent;border:0;box-shadow:none}
+ .home-active .topbar-actions{gap:2px}
+ .home-active .header-bell{width:34px;height:34px}
+ .home-active .coin-chip{padding:5px 8px;font-size:10px}
+ .home-active .content-wrap{padding-top:0}
+ .home-active .greeting-card{height:366px;min-height:366px;margin-top:0}
+ .home-active .greeting-copy{top:0;max-width:94%}
+ .home-active .hero-wordmark{display:block;font-size:49px;line-height:.98;letter-spacing:-1px;color:#ffd34d;text-shadow:3px 4px #120a18,-1px -1px #120a18,1px -1px #120a18,-1px 1px #120a18}
+ .home-active .greeting-copy h1{font-family:'Aref Ruqaa Ink',serif;font-size:16px;line-height:1.2;margin:0;text-shadow:1px 2px #120a18}
+ .home-active .greeting-copy p{font-size:11px;margin-top:2px}
+ .home-active .greeting-card .hero-scene{top:62px;bottom:0;left:50%;right:auto;width:96%;height:calc(100% - 62px);transform:translateX(-50%);object-fit:contain;object-position:center bottom;opacity:.97;-webkit-mask-image:radial-gradient(ellipse 84% 88% at 50% 48%,#000 63%,#000b 82%,transparent 100%);mask-image:radial-gradient(ellipse 84% 88% at 50% 48%,#000 63%,#000b 82%,transparent 100%)}
+ .home-active .greeting-card:before{z-index:1;background:linear-gradient(180deg,#211a3040 0%,transparent 31%,#211a3000 66%,#211a30c9 100%)}
+ .home-active .home-actions{width:min(100%,322px);margin:-45px auto 0;gap:5px}
+ .home-active .home-actions .new-game-btn{min-height:48px;max-height:48px;font-size:19px}
+ .home-active .home-actions .join-room-btn{min-height:44px;max-height:44px;font-size:15px}
+ .home-active .friend-strip{min-height:76px;margin-top:10px;padding:8px 10px;gap:9px;border:1.5px solid #87689a;border-radius:15px 9px 16px 10px;background:#30204a7a;box-shadow:inset 0 0 0 1px #f6e5b81a}
+ .home-active .friend-strip>div:first-child{gap:3px}
+ .home-active .friend-strip b{font-family:'Aref Ruqaa Ink',serif;font-size:12px}
+ .home-active .friend-strip small{font-size:9px}
+ .home-active .friend-faces img{width:43px;height:43px;flex-basis:43px;margin-right:-7px;border-width:2px;box-shadow:0 0 0 1px #b99ad8}
+ .home-active .friend-strip>button{width:41px;height:41px;flex-basis:41px;font-family:'Rakkas',serif;font-size:14px;background:#43265e url('/art/laib-ink-wallpaper.webp') center/180px auto}
+ .home-active .featured-section{margin-top:13px}
+ .home-active .featured-heading{margin-bottom:8px;min-height:32px}
+ .home-active .featured-heading h2{font-size:19px}
+ .home-active .featured-heading .section-kicker{font-size:9px}
+ .home-active .featured-games{gap:9px;padding:2px 2px 12px}
+ .home-active .featured-game,.home-active .featured-game:last-child{position:relative;width:142px;min-width:142px;height:154px;min-height:154px;flex:0 0 142px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-end;gap:0;padding:0;overflow:hidden;background:#30204a;border:1.5px solid #130b1b;border-radius:13px 7px 15px 8px;clip-path:polygon(2% 1%,98% 0,100% 95%,97% 100%,2% 99%,0 5%);text-align:right;scroll-snap-align:start}
+ .home-active .featured-game:before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,transparent 40%,#211a3060 68%,#211a30f2 100%)}
+ .home-active .featured-game:after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:url('/art/laib-ink-wallpaper.webp') center/220px auto;mix-blend-mode:soft-light;opacity:.2}
+ .home-active .featured-icon{position:absolute;inset:0;width:100%;height:100%;display:block;grid-column:auto;grid-row:auto;flex:auto;border:0;background:transparent;filter:none}
+ .home-active .featured-icon img{width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:saturate(.82) contrast(1.12) sepia(.08)}
+ .home-active .featured-text{position:relative;z-index:2;width:100%;padding:7px 8px 9px;grid-column:auto;grid-row:auto}
+ .home-active .featured-text b{font-family:'Aref Ruqaa Ink',serif;font-size:12px;line-height:1.4;color:#fff0c7}
+ .home-active .featured-text small{font-size:8px;margin-top:1px;color:#e0d1e9!important}
+ .home-active .featured-game>svg{position:absolute;z-index:2;left:5px;bottom:8px;width:15px;color:var(--lemon)}
+ .home-active .mobile-nav{z-index:8}
+}
+@media(max-width:380px){
+ .home-active .greeting-card{height:346px;min-height:346px}
+ .home-active .greeting-card .hero-scene{width:96%;top:60px;height:calc(100% - 60px)}
+ .home-active .friend-strip{gap:6px;padding-inline:8px}
+ .home-active .friend-faces img{width:38px;height:38px;flex-basis:38px;margin-right:-7px}
+ .home-active .friend-strip>button{width:37px;height:37px;flex-basis:37px}
+ .home-active .featured-game,.home-active .featured-game:last-child{width:132px;min-width:132px;flex-basis:132px}
+}
+
+/* Reference-specific home composition: original supporting cast and game-panel art. */
+@media(max-width:700px){
+ .home-active .greeting-card:after{content:'';display:block!important;position:absolute;z-index:2;right:0;bottom:0;left:0;top:auto;width:100%;height:43%;pointer-events:none;color:transparent;text-shadow:none;background-image:url('/art/laib-side-creature-pink.webp'),url('/art/laib-side-creature-purple.webp');background-repeat:no-repeat;background-position:right bottom,left bottom;background-size:clamp(78px,27vw,106px) clamp(120px,42vw,155px),clamp(70px,25vw,96px) clamp(108px,36vw,132px)}
+ .home-active .greeting-copy{z-index:3}
+ .home-active .greeting-card .hero-scene{width:94%;height:calc(100% - 62px)}
+ .home-active .featured-heading .section-kicker{display:none}
+ .home-active .featured-heading h2{font-size:19px;position:relative;padding-inline:25px}
+ .home-active .featured-heading h2:before,.home-active .featured-heading h2:after{content:'✦';position:absolute;top:50%;transform:translateY(-50%);color:#ffd34d;font-family:serif;font-size:17px;text-shadow:1px 2px #120a18}
+ .home-active .featured-heading h2:before{right:0}
+ .home-active .featured-heading h2:after{left:0}
+ .home-active .featured-games{display:flex;gap:5px;overflow-x:auto;padding:2px 0 8px}
+ .home-active .featured-game,.home-active .featured-game:last-child{width:calc((100% - 10px)/3);min-width:calc((100% - 10px)/3);height:auto;min-height:0;aspect-ratio:1.04;flex:0 0 calc((100% - 10px)/3);border:0;border-radius:0;clip-path:none;background:transparent;overflow:hidden;scroll-snap-align:start}
+ .home-active .featured-game:before{background:linear-gradient(180deg,transparent 52%,#211a3040 76%,#211a30e8 100%);opacity:1}
+ .home-active .featured-game:after{background:url('/art/laib-ink-wallpaper.webp') center/220px auto;opacity:.13;mix-blend-mode:soft-light}
+ .home-active .featured-icon{inset:0;width:100%;height:100%;overflow:hidden}
+ .home-active .featured-icon img{object-position:center center;object-fit:cover;filter:none}
+ .home-active .featured-text{padding:6px 6px 7px}
+ .home-active .featured-text b{font-size:10px;line-height:1.25}
+ .home-active .featured-text small{display:none}
+ .home-active .featured-game>svg{left:4px;bottom:6px;width:12px}
+}
+@media(max-width:380px){
+ .home-active .greeting-card:after{height:42%;background-size:clamp(74px,27vw,94px) clamp(112px,42vw,145px),clamp(66px,25vw,86px) clamp(98px,36vw,122px)}
+}
+@media(max-width:700px){
+ .home-active .greeting-copy h1{display:none}
+ .home-active .greeting-copy p{margin-top:4px;font-size:12px}
+ .home-active .featured-game,.home-active .featured-game:last-child{aspect-ratio:1.45}
+}
