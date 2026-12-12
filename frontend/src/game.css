@@ -247,3 +247,64 @@
  .home-active .greeting-copy p{margin-top:4px;font-size:12px}
  .home-active .featured-game,.home-active .featured-game:last-child{aspect-ratio:1.45}
 }
+
+/* Home reference pass: preserve the existing app data/actions and use its authored game art. */
+@media(max-width:700px){
+ .home-active{overflow-x:hidden}
+ .home-active .main-area{overflow-x:hidden;padding-bottom:calc(92px + env(safe-area-inset-bottom));}
+ .home-active .topbar{height:calc(48px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 14px 0;background:transparent;border:0;box-shadow:none}
+ .home-active .app-wordmark{display:block;position:absolute;top:env(safe-area-inset-top);left:50%;transform:translateX(-50%);font-size:38px;line-height:1.05;white-space:nowrap;color:#ffd34d;text-shadow:3px 3px #130a18,-1px -1px #130a18,1px -1px #130a18,-1px 1px #130a18;pointer-events:none}
+ .home-active .menu-square{margin-right:0}
+ .home-active .topbar-actions{margin-left:0;gap:3px}
+ .home-active .header-bell{width:32px;height:34px}
+ .home-active .coin-chip{padding:4px 7px;font-size:9px}
+ .home-active .content-wrap{padding-top:0;padding-inline:13px;padding-bottom:20px}
+ .home-active .greeting-card{height:344px;min-height:344px;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none;overflow:hidden}
+ .home-active .greeting-card .hero-scene{z-index:0;top:0;left:50%;right:auto;bottom:auto;width:100%;height:100%;transform:translateX(-50%);object-fit:cover;object-position:center 42%;opacity:1;-webkit-mask-image:radial-gradient(ellipse 84% 88% at 50% 48%,#000 59%,#000b 80%,transparent 100%);mask-image:radial-gradient(ellipse 84% 88% at 50% 48%,#000 59%,#000b 80%,transparent 100%)}
+ .home-active .greeting-card:before{z-index:1;background:linear-gradient(180deg,#211a3028 0%,transparent 40%,#211a3030 72%,#211a30e0 100%)}
+ .home-active .greeting-card:after{height:39%;background-position:right bottom,left bottom;background-size:clamp(74px,25vw,105px) clamp(112px,39vw,148px),clamp(68px,23vw,94px) clamp(102px,34vw,128px)}
+ .home-active .greeting-copy{z-index:3;top:5px;left:50%;width:90%;transform:translateX(-50%);text-align:center}
+ .home-active .hero-wordmark,.home-active .greeting-copy h1{display:none}
+ .home-active .greeting-copy p{display:inline-block;margin:1px 0 0;padding:3px 8px;border-radius:0;background:#211a3050;color:#fff0c7!important;font-family:'Aref Ruqaa Ink',serif;font-size:12px;text-shadow:1px 2px #120b18}
+ .home-active .home-actions{width:min(100%,310px);margin:-42px auto 0;gap:4px;position:relative;z-index:4}
+ .home-active .home-actions .new-game-btn{width:100%;min-height:46px;max-height:46px;font-size:18px;color:#211321!important;text-shadow:0 1px #fff1bf}
+ .home-active .home-actions .join-room-btn{width:100%;min-height:42px;max-height:42px;font-size:14px;opacity:.96}
+ .home-active .friend-strip{width:100%;min-height:67px;margin:8px 0 0;padding:6px 8px;gap:8px;border:0;border-block:1px dashed #b99ad8a0;border-radius:0;background:#211a3050;box-shadow:none;clip-path:polygon(1% 3%,97% 0,100% 8%,99% 90%,96% 100%,2% 97%,0 12%)}
+ .home-active .friend-strip>div:first-child{min-width:0;flex:1;gap:2px}
+ .home-active .friend-strip b{font-family:'Aref Ruqaa Ink',serif;font-size:11px}
+ .home-active .friend-strip small{font-size:8px}
+ .home-active .friend-faces{display:flex;gap:0;margin:0;padding-inline:2px}
+ .home-active .friend-faces img{width:39px;height:39px;flex:0 0 39px;margin-inline-start:-7px;border:2px solid #211a30;border-radius:50%;box-shadow:0 0 0 1px #b99ad8;object-fit:cover}
+ .home-active .friend-strip>button{width:37px;height:37px;flex:0 0 37px;margin:0;border:1px dashed var(--lemon);border-radius:50%;background:#43265e;color:var(--cream);font:14px 'Rakkas',serif}
+ .home-active .featured-section{width:100%;min-width:0;margin:12px 0 0;padding:0}
+ .home-active .featured-heading{min-height:30px;margin:0 0 6px;align-items:center}
+ .home-active .featured-heading .section-kicker{display:none}
+ .home-active .featured-heading h2{position:relative;margin:0;padding-inline:21px;font-size:19px;line-height:1.35;white-space:nowrap}
+ .home-active .featured-heading h2:before,.home-active .featured-heading h2:after{content:'✦';position:absolute;top:50%;transform:translateY(-50%);color:#ffd34d;font-size:15px;text-shadow:1px 2px #120a18}
+ .home-active .featured-heading h2:before{right:0}.home-active .featured-heading h2:after{left:0}
+ .home-active .featured-heading>button{font-size:9px}
+ .home-active .featured-games{width:100%;display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;padding:2px 1px 12px;scrollbar-width:none;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain}
+ .home-active .featured-games::-webkit-scrollbar{display:none}
+ .home-active .featured-game,.home-active .featured-game:last-child{position:relative;width:142px;min-width:142px;height:146px;min-height:146px;flex:0 0 142px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;padding:0 0 4px;overflow:hidden;border:0;border-radius:13px 6px 15px 8px;background:#30204a8a;clip-path:polygon(2% 1%,98% 0,100% 95%,97% 100%,2% 99%,0 5%);text-align:right;scroll-snap-align:start}
+ .home-active .featured-game:before{content:'';position:absolute;z-index:1;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 43%,#211a3060 57%,#211a30ed 100%)}
+ .home-active .featured-game:after{content:'';position:absolute;z-index:1;inset:0;pointer-events:none;background:url('/art/laib-ink-wallpaper.webp') center/220px auto;mix-blend-mode:soft-light;opacity:.16}
+ .home-active .featured-icon{position:relative;inset:auto;width:100%;height:88px;flex:0 0 88px;display:block;overflow:hidden;background:transparent;filter:none}
+ .home-active .featured-icon img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 29%;filter:saturate(.86) contrast(1.1) sepia(.07);-webkit-mask-image:radial-gradient(ellipse 93% 95% at 50% 48%,#000 64%,transparent 100%);mask-image:radial-gradient(ellipse 93% 95% at 50% 48%,#000 64%,transparent 100%)}
+ .home-active .featured-text{position:relative;z-index:2;min-width:0;width:100%;margin-top:auto;padding:4px 8px 2px}
+ .home-active .featured-text b{display:block;font-family:'Aref Ruqaa Ink',serif;font-size:11px;line-height:1.35;color:#fff0c7;white-space:nowrap}
+ .home-active .featured-text small{display:block;margin-top:1px;font-size:8px;line-height:1.3;color:#dfcde7!important;white-space:normal}
+ .home-active .featured-game>svg{position:absolute;z-index:3;left:5px;bottom:7px;width:12px;color:var(--lemon)}
+ .home-active .mobile-nav{z-index:8;height:calc(62px + env(safe-area-inset-bottom));padding:4px 8px calc(4px + env(safe-area-inset-bottom));background:#211a30f7;box-shadow:0 -2px 0 #765b87}
+ .home-active .mobile-nav button{font-size:9px;min-width:0;color:#f0e3f4!important}
+ .home-active .mobile-nav button.nav-selected{color:var(--lemon)!important}
+}
+@media(max-width:380px){
+ .home-active .greeting-card{height:332px;min-height:332px}
+ .home-active .home-actions{width:min(100%,296px);margin-top:-39px}
+ .home-active .friend-strip{gap:5px;padding-inline:6px}
+ .home-active .friend-faces img{width:35px;height:35px;flex-basis:35px;margin-inline-start:-7px}
+ .home-active .friend-strip>button{width:34px;height:34px;flex-basis:34px}
+ .home-active .featured-game,.home-active .featured-game:last-child{width:132px;min-width:132px;flex-basis:132px}
+ .home-active .featured-icon{height:82px;flex-basis:82px}
+}
+@media(min-width:401px) and (max-width:700px){.home-active .greeting-card{height:356px;min-height:356px}}
